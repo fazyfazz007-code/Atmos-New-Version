@@ -523,7 +523,7 @@
         </form>
       </div>
 
-      <!-- B) RECEIVABLES SETTLEMENT SECTION -->
+      <!-- B) RECEIVABLES SETTLEMENT SECTION (WITH DEPT FEE AND SERVICE CHARGE SEPARATELY UNDER ONE TITLE) -->
       <div style="background: var(--bg); padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--border);">
         <h4 style="font-size: 0.9rem; font-weight: 800; color: var(--atmos-navy); margin-bottom: 10px;">
           <i class="fa-solid fa-hand-holding-dollar" style="color: var(--accent-purple);"></i> Collect / Settle Receivables
@@ -537,8 +537,8 @@
                 <th>Select</th>
                 <th>Date</th>
                 <th>Service Name</th>
-                <th>Dept Fee (₹)</th>
-                <th>Service Charge (₹)</th>
+                <th>Customer / Details</th>
+                <th>Dept Fee & Service Charge</th>
                 <th>Amount Due (₹)</th>
                 <th>Staff</th>
               </tr>
@@ -562,7 +562,7 @@
       <!-- C) PAST SERVICES EDIT / DELETE SECTION -->
       <div style="background: var(--bg); padding: 16px; border-radius: var(--radius-md); margin-top: 16px; border: 1px solid var(--border);">
         <h4 style="font-size: 0.9rem; font-weight: 800; color: var(--atmos-navy); margin-bottom: 10px;">
-          <i class="fa-solid fa-concierge-bell" style="color: var(--primary);"></i> Past Services Management (Edit/Delete within 1 week for staff, Always for Admin)
+          <i class="fa-solid fa-concierge-bell" style="color: var(--primary);"></i> Past Services Management (Edit/Delete within 1 week)
         </h4>
         <div style="overflow-x: auto;">
           <table>
@@ -570,9 +570,8 @@
               <tr>
                 <th>Date & Time</th>
                 <th>Service</th>
-                <th>Dept Fee (₹)</th>
-                <th>Service Charge (₹)</th>
-                <th>Total Pay (₹)</th>
+                <th>Dept Fee & Service Charge</th>
+                <th>Total Pay</th>
                 <th>Mode</th>
                 <th>Actions</th>
               </tr>
@@ -694,7 +693,7 @@
 
     </div>
 
-    <!-- SERVICE LOG TABLE -->
+    <!-- SERVICE LOG TABLE (EDIT & DELETE FOR STAFF WITHIN 1 WEEK, ALWAYS FOR ADMIN) -->
     <div class="app-card">
       <h3 style="font-size: 1.05rem; font-weight: 800; margin-bottom: 16px;">Service Collections Log</h3>
       <div style="overflow-x: auto;">
@@ -709,7 +708,7 @@
               <th>Total Pay</th>
               <th>Destination</th>
               <th>Logged By</th>
-              <th>Actions</th>
+              <th>Action</th>
             </tr>
           </thead>
           <tbody id="serviceHistoryTable"></tbody>
@@ -865,9 +864,9 @@
       </form>
     </div>
 
-    <!-- TRANSFER HISTORY TABLE (AT LEAST 2 MONTHS HISTORY CAPABLE) -->
+    <!-- TRANSFER HISTORY TABLE -->
     <div class="app-card">
-      <h3 style="font-size: 1.05rem; font-weight: 800; margin-bottom: 16px;">Bank & Drawer Transfer Ledger (Last 2+ Months)</h3>
+      <h3 style="font-size: 1.05rem; font-weight: 800; margin-bottom: 16px;">Bank & Drawer Transfer Ledger</h3>
       <div style="overflow-x: auto;">
         <table>
           <thead>
@@ -904,7 +903,6 @@
             <option value="">-- New Invoice --</option>
           </select>
           <button class="btn-primary" onclick="resetNewInvoice()" style="width: auto; padding: 6px 14px;"><i class="fa-solid fa-plus"></i> New Bill</button>
-          <button class="btn-admin" id="deleteSavedInvoiceBtn" onclick="deleteCurrentSavedInvoice()" style="width: auto; padding: 6px 14px; display: none;"><i class="fa-solid fa-trash"></i> Delete Bill</button>
         </div>
       </div>
     </div>
@@ -936,13 +934,14 @@
         </div>
       </div>
 
+      <!-- INVOICE TABLE WITH SEPARATE DEPT FEE, SERVICE CHARGE, AND TOTAL AMOUNT -->
       <table style="margin-bottom: 20px;">
         <thead>
           <tr style="background: var(--bg);">
             <th>Service Description</th>
-            <th style="width: 110px; text-align: right;">Dept Fee (₹)</th>
-            <th style="width: 110px; text-align: right;">Service Charge (₹)</th>
-            <th style="width: 110px; text-align: right;">Total Amount (₹)</th>
+            <th style="width: 120px; text-align: right;">Dept Fee (₹)</th>
+            <th style="width: 140px; text-align: right;">Service Charge (₹)</th>
+            <th style="width: 130px; text-align: right;">Total Amount (₹)</th>
             <th class="no-print" style="width: 50px;"></th>
           </tr>
         </thead>
@@ -951,8 +950,8 @@
 
       <div class="no-print" style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
         <input type="text" id="invItemDesc" placeholder="Service description (e.g. Passport Photo)" style="flex: 2; min-width: 180px;">
-        <input type="number" id="invItemDeptFee" placeholder="Dept Fee (₹)" style="flex: 1; min-width: 90px;" value="0">
-        <input type="number" id="invItemServiceCharge" placeholder="Service Charge (₹)" style="flex: 1; min-width: 90px;" value="0">
+        <input type="number" id="invItemDeptFee" placeholder="Dept Fee (₹)" min="0" value="0" style="flex: 1; min-width: 100px;">
+        <input type="number" id="invItemServiceCharge" placeholder="Service Charge (₹)" min="0" value="0" style="flex: 1; min-width: 100px;">
         <button class="btn-primary" onclick="addInvoiceRow()" style="width: auto;"><i class="fa-solid fa-plus"></i> Add Item</button>
       </div>
 
@@ -961,10 +960,7 @@
           <p style="font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase;">Powered by ATMOS Digital Solutions</p>
         </div>
         <div style="text-align: right;">
-          <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted);">
-            Dept Fee Total: ₹<span id="invTotalDeptFeeVal">0.00</span> | Service Charge Total: ₹<span id="invTotalServiceChargeVal">0.00</span>
-          </div>
-          <div style="font-size: 1.1rem; font-weight: 900; color: var(--atmos-navy); margin-bottom: 25px; margin-top: 4px;">
+          <div style="font-size: 1.1rem; font-weight: 900; color: var(--atmos-navy); margin-bottom: 25px;">
             Total Amount: ₹<span id="invTotalVal">0.00</span>
           </div>
           <div style="border-top: 1px dashed var(--text-muted); width: 160px; text-align: center; font-size: 0.75rem; color: var(--text-muted); padding-top: 4px;">
@@ -974,8 +970,11 @@
       </div>
     </div>
 
-    <div style="text-align: center; margin-top: 16px; display: flex; justify-content: center; gap: 10px;" class="no-print">
-      <button class="btn-primary" onclick="saveInvoiceToHistory()" style="width: auto;"><i class="fa-solid fa-floppy-disk"></i> Save Invoice</button>
+    <!-- INVOICE CONTROL BUTTONS: SAVE, EDIT, DELETE & DOWNLOAD -->
+    <div style="text-align: center; margin-top: 16px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;" class="no-print">
+      <button class="btn-primary" id="saveInvoiceBtn" onclick="saveInvoiceToHistory()" style="width: auto;"><i class="fa-solid fa-floppy-disk"></i> Save Invoice</button>
+      <button class="btn-primary" id="editInvoiceBtn" onclick="editCurrentSavedInvoice()" style="width: auto; background: var(--accent-amber); display: none;"><i class="fa-solid fa-pen-to-square"></i> Edit Invoice</button>
+      <button class="btn-primary" id="deleteInvoiceBtn" onclick="deleteCurrentSavedInvoice()" style="width: auto; background: var(--accent-rose); display: none;"><i class="fa-solid fa-trash"></i> Delete Invoice</button>
       <button class="btn-pdf" onclick="printCSCInvoice()"><i class="fa-solid fa-print"></i> Download / Print Clean Invoice</button>
     </div>
 
@@ -991,21 +990,14 @@
     <div class="app-card">
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
         <div>
-          <h3 style="font-size: 1.1rem; font-weight: 900; color: var(--atmos-navy);">Financial Statement</h3>
-          <p style="font-size: 0.8rem; color: var(--text-muted);">Consolidated daily and monthly ledger excluding internal drawer transfers.</p>
+          <h3 style="font-size: 1.1rem; font-weight: 900; color: var(--atmos-navy);">Monthly Financial Statement</h3>
+          <p style="font-size: 0.8rem; color: var(--text-muted);">Consolidated daily and monthly ledger including opening/closing drawer & bank balances and payment modes.</p>
         </div>
 
         <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
           <div style="display: flex; align-items: center; gap: 6px; background: var(--bg); padding: 4px 10px; border-radius: var(--radius-md); border: 1px solid var(--border);">
             <i class="fa-solid fa-calendar-days" style="color: var(--atmos-navy);"></i>
-            <label style="margin:0; font-size: 0.7rem;">Filter Type:</label>
-            <select id="reportTypeSelector" onchange="toggleReportPickerView()" style="padding: 4px; border: none; background: transparent; font-weight: 800; font-size: 0.8rem;">
-              <option value="monthly">Monthly Report</option>
-              <option value="daily">Daily Report (Today Only)</option>
-            </select>
-          </div>
-          <div id="reportMonthPickerContainer" style="display: flex; align-items: center; gap: 6px; background: var(--bg); padding: 4px 10px; border-radius: var(--radius-md); border: 1px solid var(--border);">
-            <label style="margin:0; font-size: 0.7rem;">Month:</label>
+            <label style="margin:0; font-size: 0.7rem;">Month Calendar:</label>
             <input type="month" id="reportMonthPicker" onchange="generateFinancialReport()" style="padding: 4px; border: none; background: transparent; font-weight: 800; font-size: 0.8rem;">
           </div>
           <button class="btn-pdf" onclick="exportReportPDF('daily')"><i class="fa-solid fa-file-pdf"></i> Daily PDF</button>
@@ -1015,13 +1007,13 @@
 
       <div class="grid-metrics">
         <div class="metric-card card-green">
-          <div class="metric-header"><span class="metric-title">Net Income</span></div>
+          <div class="metric-header"><span class="metric-title">Monthly Net Income</span></div>
           <div class="metric-value" id="rptRevenue">₹0.00</div>
           <div class="metric-sub">Net service charges earned</div>
         </div>
 
         <div class="metric-card card-rose">
-          <div class="metric-header"><span class="metric-title">Shop Expenses</span></div>
+          <div class="metric-header"><span class="metric-title">Monthly Shop Expenses</span></div>
           <div class="metric-value" id="rptExpenses">₹0.00</div>
           <div class="metric-sub">Shop operating outflow</div>
         </div>
@@ -1039,18 +1031,39 @@
         </div>
       </div>
 
+      <!-- DAILY OPENING & CLOSING BALANCES LEDGER TABLE -->
+      <div style="margin-top: 20px;">
+        <h4 style="font-size: 0.9rem; font-weight: 800; margin-bottom: 12px; text-transform: uppercase; color: var(--atmos-navy);">
+          Daily Balances Ledger (Opening & Closing for Drawer & Bank/UPI)
+        </h4>
+        <div style="overflow-x: auto; margin-bottom: 24px;">
+          <table>
+            <thead>
+              <tr style="background: var(--bg);">
+                <th>Date</th>
+                <th>Opening Drawer (₹)</th>
+                <th>Opening Bank/UPI (₹)</th>
+                <th>Closing Drawer (₹)</th>
+                <th>Closing Bank/UPI (₹)</th>
+              </tr>
+            </thead>
+            <tbody id="reportDailyBalancesTable"></tbody>
+          </table>
+        </div>
+      </div>
+
       <div style="margin-top: 20px;">
         <h4 style="font-size: 0.9rem; font-weight: 800; margin-bottom: 12px; text-transform: uppercase; color: var(--text-muted);">
-          Itemized Financial Ledger
+          Itemized Financial Ledger (With Payment Mode)
         </h4>
         <div style="overflow-x: auto;">
           <table>
             <thead>
-              <tr id="reportTableHeaderRow">
+              <tr>
                 <th>Type</th>
-                <th>Timestamp / Date</th>
-                <th>Payment Mode</th>
+                <th>Timestamp</th>
                 <th>Head / Description</th>
+                <th>Payment Mode</th>
                 <th>Net Income (₹)</th>
                 <th>Dept Fee (₹)</th>
                 <th>Expense (₹)</th>
@@ -1071,33 +1084,12 @@
       <i class="fa-solid fa-user-shield"></i> Administration & Controls
     </div>
 
-    <!-- HISTORICAL DATA EXTRACT & MANAGEMENT -->
-    <div class="app-card" style="border-left: 5px solid var(--accent-purple); margin-bottom: 24px;">
-      <h3 style="font-size: 1.05rem; font-weight: 900; color: var(--atmos-navy); margin-bottom: 6px;">
-        <i class="fa-solid fa-database" style="color: var(--accent-purple); margin-right: 6px;"></i> Extract Previous Month Historical Data
-      </h3>
-      <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 16px;">
-        System started from August 2026. Select any month/year starting from August 1, 2026 onwards to view or extract preserved historical records.
-      </p>
-
-      <div style="display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap;">
-        <div class="form-group" style="margin: 0; min-width: 200px;">
-          <label>Select Month & Year</label>
-          <input type="month" id="adminDataExtractMonthPicker" min="2026-08">
-        </div>
-        <button type="button" class="btn-primary" onclick="extractPreviousMonthData()" style="width: auto; height: 42px; background: var(--accent-purple);">
-          <i class="fa-solid fa-download"></i> Extract Data Records
-        </button>
-      </div>
-      <div id="extractedDataResultsContainer" style="margin-top: 14px; display: none;"></div>
-    </div>
-
     <!-- MONTHLY OPENING BALANCES CONFIGURATION -->
     <div class="app-card" style="border-left: 5px solid var(--accent-green); margin-bottom: 24px;">
       <h3 style="font-size: 1.05rem; font-weight: 900; color: var(--atmos-navy); margin-bottom: 6px;">
         <i class="fa-solid fa-sliders" style="color: var(--accent-green); margin-right: 6px;"></i> Monthly Opening Balances Configuration
       </h3>
-      <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 16px;">Set starting balances for physical shop cash (Default ₹3,000), bank/UPI account, and credit receivables.</p>
+      <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 16px;">Set starting balances for physical shop cash (Default ₹3,000), bank/UPI account, and credit receivables for the active month.</p>
       
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 14px;">
         <div class="form-group">
@@ -1115,6 +1107,25 @@
       </div>
 
       <button class="btn-primary" onclick="saveAdminOpeningBalances()" style="width: auto;">Save Opening Balances</button>
+    </div>
+
+    <!-- HISTORICAL MONTHLY DATA EXTRACTION DOMAIN (FROM AUGUST 2026 ONWARDS) -->
+    <div class="app-card" style="border-left: 5px solid var(--accent-purple); margin-bottom: 24px;">
+      <h3 style="font-size: 1.05rem; font-weight: 900; color: var(--atmos-navy); margin-bottom: 6px;">
+        <i class="fa-solid fa-database" style="color: var(--accent-purple); margin-right: 6px;"></i> Historical Monthly Data Extraction Domain (Aug 2026 Onwards)
+      </h3>
+      <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 16px;">Select any month and year starting from August 2026 to extract and view complete archived records.</p>
+      
+      <div style="display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap;">
+        <div class="form-group" style="margin: 0; flex: 1; min-width: 180px;">
+          <label>Select Archive Month & Year</label>
+          <input type="month" id="adminExtractMonthPicker" min="2026-08" value="2026-08">
+        </div>
+        <button class="btn-primary" onclick="extractHistoricalMonthData()" style="width: auto; background: var(--accent-purple); height: 42px;">
+          <i class="fa-solid fa-file-export"></i> Extract Monthly Record Summary
+        </button>
+      </div>
+      <div id="historicalExtractResultArea" style="margin-top: 14px; font-size: 0.85rem;"></div>
     </div>
 
     <!-- FIREBASE REALTIME CLOUD SYNC CONFIGURATION -->
@@ -1197,10 +1208,12 @@
         <table>
           <thead>
             <tr>
-              <th>Date</th>
               <th>Staff Name</th>
+              <th>Date</th>
               <th>First Login Time</th>
-              <th>Status (Ontime/Late)</th>
+              <th>Last Active Time</th>
+              <th>System Re-logins</th>
+              <th>Status (On-time/Late)</th>
             </tr>
           </thead>
           <tbody id="attendanceTable"></tbody>
@@ -1283,39 +1296,41 @@
 <!-- EDIT SERVICE ENTRY MODAL -->
 <div id="editServiceModal" class="modal" style="display: none;">
   <div class="modal-card">
-    <h3 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 16px;">Edit Service Record</h3>
+    <h3 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 16px; color: var(--atmos-navy);">Edit Service Transaction</h3>
     <input type="hidden" id="editServiceEntryId">
+    
     <div class="form-group">
       <label>Service Description</label>
-      <input type="text" id="editServiceNameInput" required>
+      <input type="text" id="editServiceEntryName" required>
     </div>
     <div class="form-group">
       <label>Department Fee (₹)</label>
-      <input type="number" id="editDeptFeeInput" min="0" oninput="calculateEditServiceTotal()" required>
+      <input type="number" id="editServiceEntryDeptFee" min="0" oninput="recalcEditServicePay()" required>
     </div>
     <div class="form-group">
       <label>Service Charge (₹)</label>
-      <input type="number" id="editServiceChargeInput" min="0" oninput="calculateEditServiceTotal()" required>
+      <input type="number" id="editServiceEntryCharge" min="0" oninput="recalcEditServicePay()" required>
     </div>
     <div class="form-group">
       <label>Discount (₹)</label>
-      <input type="number" id="editDiscountInput" min="0" oninput="calculateEditServiceTotal()" value="0">
+      <input type="number" id="editServiceEntryDiscount" min="0" oninput="recalcEditServicePay()" required>
     </div>
     <div class="form-group">
-      <label>Total Pay (₹)</label>
-      <input type="number" id="editTotalPayInput" readonly style="font-weight: 800; color: var(--accent-green);">
+      <label>Total Customer Pay (₹)</label>
+      <input type="number" id="editServiceEntryTotalPay" readonly style="font-weight: 800; color: var(--accent-green);">
     </div>
     <div class="form-group">
-      <label>Payment Mode / Destination</label>
-      <select id="editPayModeSelect">
+      <label>Payment Destination</label>
+      <select id="editServiceEntryPayMode">
         <option value="Cash Drawer">Cash Drawer</option>
         <option value="Bank/UPI">Bank / UPI</option>
         <option value="Receivables/Credit">Receivables / Credit</option>
       </select>
     </div>
+
     <div style="display: flex; gap: 10px; margin-top: 16px;">
       <button style="flex: 1; background: var(--bg); color: var(--text-muted);" onclick="closeEditServiceModal()">Cancel</button>
-      <button style="flex: 1;" class="btn-primary" onclick="saveEditedServiceRecord()">Save Changes</button>
+      <button style="flex: 1;" class="btn-primary" onclick="saveEditedServiceEntry()">Save Changes</button>
     </div>
   </div>
 </div>
@@ -1389,29 +1404,13 @@
     </div>
   </div>
 
-  <div id="pdfOpeningClosingBalancesBox" style="margin-bottom: 15px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 8px; border-radius: 6px; display: none;">
-    <h4 style="font-size: 10px; font-weight: bold; color: #0B1E2D; margin-bottom: 4px; text-transform: uppercase;">Daily Balances Ledger</h4>
-    <table style="width: 100%; border-collapse: collapse; font-size: 8px;">
-      <thead>
-        <tr style="background: #e2e8f0;">
-          <th style="padding: 4px; text-align: left;">Date</th>
-          <th style="padding: 4px; text-align: right;">Opening (Drawer)</th>
-          <th style="padding: 4px; text-align: right;">Opening (Bank/UPI)</th>
-          <th style="padding: 4px; text-align: right;">Closing (Drawer)</th>
-          <th style="padding: 4px; text-align: right;">Closing (Bank/UPI)</th>
-        </tr>
-      </thead>
-      <tbody id="pdfOpeningClosingTableBody"></tbody>
-    </table>
-  </div>
-
   <table style="width: 100%; border-collapse: collapse; font-size: 9px;" id="pdfTable">
     <thead>
-      <tr style="background: #f8fafc; border-bottom: 1px solid #cbd5e1;" id="pdfTableHeaderRow">
+      <tr style="background: #f8fafc; border-bottom: 1px solid #cbd5e1;">
         <th style="padding: 6px; text-align: left;">Type</th>
         <th style="padding: 6px; text-align: left;">Time</th>
-        <th style="padding: 6px; text-align: left;">Payment Mode</th>
         <th style="padding: 6px; text-align: left;">Description</th>
+        <th style="padding: 6px; text-align: left;">Payment Mode</th>
         <th style="padding: 6px; text-align: right;">Income (₹)</th>
         <th style="padding: 6px; text-align: right;">Dept Fee (₹)</th>
         <th style="padding: 6px; text-align: right;">Expense (₹)</th>
@@ -1422,7 +1421,7 @@
   </table>
 </div>
 
-<!-- HIDDEN ATTENDANCE PDF TEMPLATE -->
+<!-- HIDDEN PDF ATTENDANCE TEMPLATE -->
 <div id="pdfAttendanceTemplate" style="padding: 20px; background: white; color: #0f172a;">
   <div style="display: flex; justify-content: space-between; border-bottom: 2px solid #0B1E2D; padding-bottom: 10px; margin-bottom: 15px;">
     <div>
@@ -1439,9 +1438,9 @@
     <thead>
       <tr style="background: #f8fafc; border-bottom: 1px solid #cbd5e1;">
         <th style="padding: 8px; text-align: left;">Date</th>
-        <th style="padding: 8px; text-align: left;">Name of the staff</th>
-        <th style="padding: 8px; text-align: left;">First login time</th>
-        <th style="padding: 8px; text-align: left;">Ontime/late</th>
+        <th style="padding: 8px; text-align: left;">Name of the Staff</th>
+        <th style="padding: 8px; text-align: left;">First Login Time</th>
+        <th style="padding: 8px; text-align: left;">Status (Ontime/Late)</th>
       </tr>
     </thead>
     <tbody id="pdfAttTableBody"></tbody>
@@ -1459,16 +1458,16 @@
     appId: "1:947969480509:web:019af1c862a351bdd75754"
   };
 
-  let userAccounts = JSON.parse(localStorage.getItem('atmosUserAccounts_v11')) || [
+  let userAccounts = JSON.parse(localStorage.getItem('atmosUserAccounts_v12')) || [
     { id: 'ADM-001', name: 'Admin', role: 'Admin', password: 'Jubban@8055' },
     { id: 'STF-101', name: 'Manu Joseph', role: 'Staff', password: 'Manu@9867' },
     { id: 'STF-102', name: 'Jasim', role: 'Staff', password: 'Jasim@3465' },
     { id: 'STF-103', name: 'Staff 3', role: 'Staff', password: 'Staff@leave' }
   ];
 
-  let attendanceLogs = JSON.parse(localStorage.getItem('atmosAttendanceLogs_v11')) || [];
+  let attendanceLogs = JSON.parse(localStorage.getItem('atmosAttendanceLogs_v12')) || [];
   
-  let masterServices = JSON.parse(localStorage.getItem('atmosMasterServices_v11')) || [
+  let masterServices = JSON.parse(localStorage.getItem('atmosMasterServices_v12')) || [
     { id: 1, category: "Standard Services", name: "Photo Stat (Photocopy)", price: 5, defaultDeptFee: 0 },
     { id: 2, category: "Standard Services", name: "Color Printout", price: 15, defaultDeptFee: 0 },
     { id: 3, category: "Standard Services", name: "Lamination (A4)", price: 40, defaultDeptFee: 0 },
@@ -1480,19 +1479,18 @@
     { id: 9, category: "Standard Services", name: "Others (Custom Manual Input)", price: 0, defaultDeptFee: 0 }
   ];
 
-  let serviceEntries = JSON.parse(localStorage.getItem('atmosDailyServices_v11')) || [];
-  let expenseEntries = JSON.parse(localStorage.getItem('atmosDailyExpenses_v11')) || [];
-  let internalTransfers = JSON.parse(localStorage.getItem('atmosInternalTransfers_v11')) || [];
-  let savedInvoices = JSON.parse(localStorage.getItem('atmosSavedInvoices_v11')) || [];
-  let currentLoadedInvoiceId = null;
+  let serviceEntries = JSON.parse(localStorage.getItem('atmosDailyServices_v12')) || [];
+  let expenseEntries = JSON.parse(localStorage.getItem('atmosDailyExpenses_v12')) || [];
+  let internalTransfers = JSON.parse(localStorage.getItem('atmosInternalTransfers_v12')) || [];
+  let savedInvoices = JSON.parse(localStorage.getItem('atmosSavedInvoices_v12')) || [];
   
-  let openingBalances = JSON.parse(localStorage.getItem('atmosOpeningBalances_v11')) || {
+  let openingBalances = JSON.parse(localStorage.getItem('atmosOpeningBalances_v12')) || {
     cash: 3000,
     bank: 0,
     credit: 0
   };
 
-  let staffBalanceEdits = JSON.parse(localStorage.getItem('atmosStaffBalanceEdits_v11')) || {};
+  let staffBalanceEdits = JSON.parse(localStorage.getItem('atmosStaffBalanceEdits_v12')) || {};
 
   let firebaseDbUrl = firebaseConfig.databaseURL;
   let currentUser = "";
@@ -1500,11 +1498,12 @@
   let activeLoginMode = "Staff";
 
   let invoiceItems = [];
-  let currentInvoiceNumber = parseInt(localStorage.getItem('atmosInvNum_v11')) || 1001;
+  let currentInvoiceNumber = parseInt(localStorage.getItem('atmosInvNum_v12')) || 1001;
+  let activeSelectedInvoiceId = null;
 
   let showAllStaffServices = false;
 
-  const syncChannel = new BroadcastChannel('atmos_sync_channel_v11');
+  const syncChannel = new BroadcastChannel('atmos_sync_channel_v12');
   syncChannel.onmessage = function(event) {
     if (event.data === 'sync_update') {
       reloadAllLocalData();
@@ -1518,7 +1517,7 @@
         if (!firebase.apps.length) {
           firebase.initializeApp(firebaseConfig);
         }
-        firebaseDbRef = firebase.database().ref('atmos_hub_data_v11');
+        firebaseDbRef = firebase.database().ref('atmos_hub_data_v12');
         
         const syncBadge = document.getElementById('cloudSyncStatusBadge');
         if (syncBadge) {
@@ -1570,29 +1569,42 @@
   }
 
   function saveAllToLocalStorageLocally() {
-    localStorage.setItem('atmosUserAccounts_v11', JSON.stringify(userAccounts));
-    localStorage.setItem('atmosAttendanceLogs_v11', JSON.stringify(attendanceLogs));
-    localStorage.setItem('atmosMasterServices_v11', JSON.stringify(masterServices));
-    localStorage.setItem('atmosDailyServices_v11', JSON.stringify(serviceEntries));
-    localStorage.setItem('atmosDailyExpenses_v11', JSON.stringify(expenseEntries));
-    localStorage.setItem('atmosInternalTransfers_v11', JSON.stringify(internalTransfers));
-    localStorage.setItem('atmosOpeningBalances_v11', JSON.stringify(openingBalances));
-    localStorage.setItem('atmosSavedInvoices_v11', JSON.stringify(savedInvoices));
-    localStorage.setItem('atmosStaffBalanceEdits_v11', JSON.stringify(staffBalanceEdits));
-    localStorage.setItem('atmosInvNum_v11', currentInvoiceNumber);
+    localStorage.setItem('atmosUserAccounts_v12', JSON.stringify(userAccounts));
+    localStorage.setItem('atmosAttendanceLogs_v12', JSON.stringify(attendanceLogs));
+    localStorage.setItem('atmosMasterServices_v12', JSON.stringify(masterServices));
+    localStorage.setItem('atmosDailyServices_v12', JSON.stringify(serviceEntries));
+    localStorage.setItem('atmosDailyExpenses_v12', JSON.stringify(expenseEntries));
+    localStorage.setItem('atmosInternalTransfers_v12', JSON.stringify(internalTransfers));
+    localStorage.setItem('atmosOpeningBalances_v12', JSON.stringify(openingBalances));
+    localStorage.setItem('atmosSavedInvoices_v12', JSON.stringify(savedInvoices));
+    localStorage.setItem('atmosStaffBalanceEdits_v12', JSON.stringify(staffBalanceEdits));
+    localStorage.setItem('atmosInvNum_v12', currentInvoiceNumber);
   }
 
   function reloadAllLocalData() {
-    userAccounts = JSON.parse(localStorage.getItem('atmosUserAccounts_v11')) || userAccounts;
-    attendanceLogs = JSON.parse(localStorage.getItem('atmosAttendanceLogs_v11')) || attendanceLogs;
-    masterServices = JSON.parse(localStorage.getItem('atmosMasterServices_v11')) || masterServices;
-    serviceEntries = JSON.parse(localStorage.getItem('atmosDailyServices_v11')) || serviceEntries;
-    expenseEntries = JSON.parse(localStorage.getItem('atmosDailyExpenses_v11')) || expenseEntries;
-    internalTransfers = JSON.parse(localStorage.getItem('atmosInternalTransfers_v11')) || internalTransfers;
-    openingBalances = JSON.parse(localStorage.getItem('atmosOpeningBalances_v11')) || openingBalances;
-    savedInvoices = JSON.parse(localStorage.getItem('atmosSavedInvoices_v11')) || savedInvoices;
-    staffBalanceEdits = JSON.parse(localStorage.getItem('atmosStaffBalanceEdits_v11')) || staffBalanceEdits;
+    userAccounts = JSON.parse(localStorage.getItem('atmosUserAccounts_v12')) || userAccounts;
+    attendanceLogs = JSON.parse(localStorage.getItem('atmosAttendanceLogs_v12')) || attendanceLogs;
+    masterServices = JSON.parse(localStorage.getItem('atmosMasterServices_v12')) || masterServices;
+    serviceEntries = JSON.parse(localStorage.getItem('atmosDailyServices_v12')) || serviceEntries;
+    expenseEntries = JSON.parse(localStorage.getItem('atmosDailyExpenses_v12')) || expenseEntries;
+    internalTransfers = JSON.parse(localStorage.getItem('atmosInternalTransfers_v12')) || internalTransfers;
+    openingBalances = JSON.parse(localStorage.getItem('atmosOpeningBalances_v12')) || openingBalances;
+    savedInvoices = JSON.parse(localStorage.getItem('atmosSavedInvoices_v12')) || savedInvoices;
+    staffBalanceEdits = JSON.parse(localStorage.getItem('atmosStaffBalanceEdits_v12')) || staffBalanceEdits;
     refreshAllUIViews();
+  }
+
+  // 1-WEEK (7 DAYS) PERMISSION HELPER FUNCTION
+  function isWithinOneWeek(timestamp) {
+    if (!timestamp) return true;
+    const itemTime = typeof timestamp === 'number' ? timestamp : new Date(timestamp).getTime();
+    const oneWeekMs = 7 * 24 * 60 * 60 * 1000;
+    return (Date.now() - itemTime) <= oneWeekMs;
+  }
+
+  function canModifyItem(timestamp) {
+    if (currentRole === 'Admin') return true;
+    return isWithinOneWeek(timestamp);
   }
 
   window.onload = function() {
@@ -1632,17 +1644,6 @@
     initFirebaseIfConfigured();
   };
 
-  /* HELPER FOR EDIT/DELETE TIME WINDOW (1 WEEK = 7 DAYS FOR STAFF, ALWAYS FOR ADMIN) */
-  function canModifyRecord(recordDate) {
-    if (currentRole === 'Admin') return true;
-    if (!recordDate) return false;
-    const now = new Date();
-    const recDate = new Date(recordDate);
-    const diffTime = Math.abs(now - recDate);
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-    return diffDays <= 7;
-  }
-
   /* CENTRALIZED BALANCE CALCULATION WITH SEPARATE INTERNAL TRANSFERS */
   function calculateCurrentBalances() {
     let cashBal = openingBalances.cash;
@@ -1669,7 +1670,6 @@
       }
     });
 
-    // Expenses specifically in Shop Expenses domain area
     expenseEntries.forEach(ex => {
       if (ex.payMode === 'Cash Drawer') {
         cashBal -= ex.amount;
@@ -1678,7 +1678,6 @@
       }
     });
 
-    // Internal transfers between drawers and bank (Separate ledger)
     internalTransfers.forEach(tr => {
       if (tr.direction === 'CashToBank') {
         cashBal -= tr.amount;
@@ -1692,34 +1691,6 @@
     return { cashBal, bankBal, creditBal };
   }
 
-  function calculateBalancesForSpecificDate(targetDateStr) {
-    let cashBal = openingBalances.cash;
-    let bankBal = openingBalances.bank;
-
-    serviceEntries.filter(s => s.date <= targetDateStr).forEach(s => {
-      const deptFee = s.deptFee || 0;
-      const serviceInc = (s.serviceCharge || 0) - (s.discount || 0);
-      const finalPay = s.finalPay || (deptFee + serviceInc);
-
-      if (deptFee > 0) bankBal -= deptFee;
-
-      if (s.payMode === 'Cash Drawer') cashBal += finalPay;
-      else if (s.payMode === 'Bank/UPI') bankBal += finalPay;
-    });
-
-    expenseEntries.filter(ex => ex.date <= targetDateStr).forEach(ex => {
-      if (ex.payMode === 'Cash Drawer') cashBal -= ex.amount;
-      else if (ex.payMode === 'Bank/UPI') bankBal -= ex.amount;
-    });
-
-    internalTransfers.filter(tr => tr.date <= targetDateStr).forEach(tr => {
-      if (tr.direction === 'CashToBank') { cashBal -= tr.amount; bankBal += tr.amount; }
-      else if (tr.direction === 'BankToCash') { bankBal -= tr.amount; cashBal += tr.amount; }
-    });
-
-    return { cashBal, bankBal };
-  }
-
   function refreshAllUIViews() {
     populateServiceDropdown();
     renderMasterTable();
@@ -1730,12 +1701,12 @@
     generateFinancialReport();
     populateSavedInvoicesDropdown();
     renderDashboardOverviewForDate();
+    renderAttendanceTable();
     
     if (currentRole === 'Admin') {
       document.getElementById('staffControlsDashboardCard').style.display = 'none';
       document.getElementById('btn-adminTab').style.display = 'inline-block';
       document.getElementById('drawer-adminTab').style.display = 'flex';
-      renderAttendanceTable();
       renderStaffPasswordTable();
       renderStaffBreakdown();
       initThreeAnalyticsCharts();
@@ -1919,16 +1890,18 @@
     closeForgotPasswordModal();
   }
 
+  // ACTIVE ATTENDANCE TRACKER (DAILY & MONTHLY ACTIVELY WORKING)
   function recordContinuousAttendance(account) {
-    const now = new Date();
-    const todayStr = now.toISOString().split('T')[0];
-    const timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
-    const hours = now.getHours();
-    const minutes = now.getMinutes();
+    const todayObj = new Date();
+    const todayStr = todayObj.toLocaleDateString('en-IN');
+    const monthKey = `${todayObj.getFullYear()}-${String(todayObj.getMonth() + 1).padStart(2, '0')}`;
+    const timeStr = todayObj.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false });
+    const hours = todayObj.getHours();
+    const minutes = todayObj.getMinutes();
     
-    let attendanceStatus = "ontime";
+    let attendanceStatus = "On-time";
     if (hours > 9 || (hours === 9 && minutes > 30)) {
-      attendanceStatus = "late";
+      attendanceStatus = "Late";
     }
 
     let existing = attendanceLogs.find(a => a.name === account.name && a.date === todayStr);
@@ -1938,30 +1911,37 @@
         id: Date.now(),
         name: account.name,
         date: todayStr,
+        month: monthKey,
         firstCheckIn: timeStr,
+        lastActive: timeStr,
+        relogCount: 1,
         status: attendanceStatus
       });
-      broadcastDataChange();
+    } else {
+      existing.lastActive = timeStr;
+      existing.relogCount += 1;
+      if (!existing.status) existing.status = attendanceStatus;
     }
+
+    broadcastDataChange();
   }
 
   function renderAttendanceTable() {
     const table = document.getElementById('attendanceTable');
     if (!table) return;
     table.innerHTML = '';
-    
-    // Sort logs by date descending
-    let sortedLogs = [...attendanceLogs].sort((a, b) => b.date.localeCompare(a.date));
 
-    sortedLogs.forEach(log => {
+    attendanceLogs.sort((a, b) => b.id - a.id).forEach(log => {
       table.innerHTML += `
         <tr>
-          <td>${log.date}</td>
           <td><b>${log.name}</b></td>
+          <td>${log.date}</td>
           <td><b style="color: var(--accent-green);">${log.firstCheckIn}</b></td>
+          <td>${log.lastActive}</td>
+          <td><span class="badge badge-upi">${log.relogCount} session(s)</span></td>
           <td>
-            <span class="badge ${log.status === 'ontime' ? 'badge-online' : 'badge-credit'}">
-              ${log.status}
+            <span class="badge ${log.status === 'On-time' ? 'badge-online' : 'badge-credit'}">
+              ${log.status || 'On-time'}
             </span>
           </td>
         </tr>
@@ -2159,6 +2139,7 @@
     alert("Internal transfer recorded successfully!");
   }
 
+  /* RENDER SERVICE HISTORY LOG (EDIT/DELETE AVAILABLE FOR STAFF FOR 1 WEEK & ALWAYS FOR ADMIN) */
   function renderDailyHistory() {
     const table = document.getElementById('serviceHistoryTable');
     if (!table) return;
@@ -2166,7 +2147,7 @@
 
     serviceEntries.forEach(s => {
       const badgeClass = s.payMode === 'Cash Drawer' ? 'badge-cash' : (s.payMode === 'Bank/UPI' ? 'badge-upi' : 'badge-credit');
-      const editable = canModifyRecord(s.date);
+      const canModify = canModifyItem(s.id);
 
       table.innerHTML += `
         <tr>
@@ -2179,10 +2160,10 @@
           <td><span class="badge ${badgeClass}">${s.payMode}</span></td>
           <td>${s.staff}</td>
           <td>
-            ${editable ? `
-              <button onclick="openEditServiceModal(${s.id})" style="background: var(--primary); color: white; padding: 4px 8px; font-size: 0.75rem; margin-right: 4px;">Edit</button>
-              <button onclick="deleteServiceEntry(${s.id})" style="background: var(--accent-rose); color: white; padding: 4px 8px; font-size: 0.75rem;">Delete</button>
-            ` : '<span style="font-size:0.7rem; color:var(--text-muted);">Locked</span>'}
+            ${canModify ? `
+              <button onclick="openEditServiceModal(${s.id})" style="background: var(--primary); color: white; padding: 4px 8px; font-size: 0.75rem; margin-right: 4px;"><i class="fa-solid fa-pen"></i> Edit</button>
+              <button onclick="deleteServiceEntry(${s.id})" style="background: var(--accent-rose); color: white; padding: 4px 8px; font-size: 0.75rem;"><i class="fa-solid fa-trash"></i> Delete</button>
+            ` : `<span style="font-size:0.7rem; color:var(--text-muted);">Locked (>1 wk)</span>`}
           </td>
         </tr>
       `;
@@ -2193,58 +2174,63 @@
     const s = serviceEntries.find(entry => entry.id === id);
     if (!s) return;
 
+    if (!canModifyItem(s.id)) {
+      alert("This service record is older than 1 week and cannot be modified by Staff.");
+      return;
+    }
+
     document.getElementById('editServiceEntryId').value = s.id;
-    document.getElementById('editServiceNameInput').value = s.serviceName;
-    document.getElementById('editDeptFeeInput').value = s.deptFee || 0;
-    document.getElementById('editServiceChargeInput').value = s.serviceCharge || 0;
-    document.getElementById('editDiscountInput').value = s.discount || 0;
-    document.getElementById('editTotalPayInput').value = s.finalPay || 0;
-    document.getElementById('editPayModeSelect').value = s.payMode;
+    document.getElementById('editServiceEntryName').value = s.serviceName;
+    document.getElementById('editServiceEntryDeptFee').value = s.deptFee || 0;
+    document.getElementById('editServiceEntryCharge').value = s.serviceCharge || 0;
+    document.getElementById('editServiceEntryDiscount').value = s.discount || 0;
+    document.getElementById('editServiceEntryTotalPay').value = s.finalPay || 0;
+    document.getElementById('editServiceEntryPayMode').value = s.payMode;
 
     document.getElementById('editServiceModal').style.display = 'flex';
-  }
-
-  function calculateEditServiceTotal() {
-    const df = parseFloat(document.getElementById('editDeptFeeInput').value) || 0;
-    const sc = parseFloat(document.getElementById('editServiceChargeInput').value) || 0;
-    const disc = parseFloat(document.getElementById('editDiscountInput').value) || 0;
-    const tot = df + sc - disc;
-    document.getElementById('editTotalPayInput').value = tot >= 0 ? tot : 0;
   }
 
   function closeEditServiceModal() {
     document.getElementById('editServiceModal').style.display = 'none';
   }
 
-  function saveEditedServiceRecord() {
+  function recalcEditServicePay() {
+    const dept = parseFloat(document.getElementById('editServiceEntryDeptFee').value) || 0;
+    const charge = parseFloat(document.getElementById('editServiceEntryCharge').value) || 0;
+    const disc = parseFloat(document.getElementById('editServiceEntryDiscount').value) || 0;
+    const total = dept + charge - disc;
+    document.getElementById('editServiceEntryTotalPay').value = total >= 0 ? total : 0;
+  }
+
+  function saveEditedServiceEntry() {
     const id = parseInt(document.getElementById('editServiceEntryId').value);
     const s = serviceEntries.find(entry => entry.id === id);
     if (!s) return;
 
-    s.serviceName = document.getElementById('editServiceNameInput').value.trim();
-    s.deptFee = parseFloat(document.getElementById('editDeptFeeInput').value) || 0;
-    s.serviceCharge = parseFloat(document.getElementById('editServiceChargeInput').value) || 0;
-    s.discount = parseFloat(document.getElementById('editDiscountInput').value) || 0;
-    s.finalPay = parseFloat(document.getElementById('editTotalPayInput').value) || 0;
-    s.payMode = document.getElementById('editPayModeSelect').value;
+    s.serviceName = document.getElementById('editServiceEntryName').value.trim();
+    s.deptFee = parseFloat(document.getElementById('editServiceEntryDeptFee').value) || 0;
+    s.serviceCharge = parseFloat(document.getElementById('editServiceEntryCharge').value) || 0;
+    s.discount = parseFloat(document.getElementById('editServiceEntryDiscount').value) || 0;
+    s.finalPay = parseFloat(document.getElementById('editServiceEntryTotalPay').value) || 0;
+    s.payMode = document.getElementById('editServiceEntryPayMode').value;
     s.settled = s.payMode !== 'Receivables/Credit';
 
     broadcastDataChange();
     closeEditServiceModal();
-    alert("Service record updated successfully!");
+    alert("Service entry updated successfully! Balances updated.");
   }
 
   function deleteServiceEntry(id) {
     const s = serviceEntries.find(entry => entry.id === id);
     if (!s) return;
 
-    if (!canModifyRecord(s.date)) {
-      alert("Permission denied. Deletion time limit (1 week) expired for staff.");
+    if (!canModifyItem(s.id)) {
+      alert("This service entry is older than 1 week and cannot be deleted by Staff.");
       return;
     }
 
     if (confirm("Are you sure you want to delete this service entry?")) {
-      serviceEntries = serviceEntries.filter(s => s.id !== id);
+      serviceEntries = serviceEntries.filter(entry => entry.id !== id);
       broadcastDataChange();
     }
   }
@@ -2255,6 +2241,7 @@
     table.innerHTML = '';
 
     expenseEntries.forEach(ex => {
+      const canModify = canModifyItem(ex.id);
       table.innerHTML += `
         <tr>
           <td>${ex.timestamp}</td>
@@ -2264,8 +2251,10 @@
           <td><span class="badge ${ex.payMode === 'Cash Drawer' ? 'badge-cash' : 'badge-upi'}">${ex.payMode}</span></td>
           <td>${ex.staff}</td>
           <td>
-            <button onclick="openEditExpenseModal(${ex.id})" style="background: var(--primary); color: white; padding: 4px 8px; font-size: 0.75rem; margin-right: 4px;">Edit</button>
-            <button onclick="deleteExpenseEntry(${ex.id})" style="background: var(--accent-rose); color: white; padding: 4px 8px; font-size: 0.75rem;">Delete</button>
+            ${canModify ? `
+              <button onclick="openEditExpenseModal(${ex.id})" style="background: var(--primary); color: white; padding: 4px 8px; font-size: 0.75rem; margin-right: 4px;">Edit</button>
+              <button onclick="deleteExpenseEntry(${ex.id})" style="background: var(--accent-rose); color: white; padding: 4px 8px; font-size: 0.75rem;">Delete</button>
+            ` : `<span style="font-size:0.7rem; color:var(--text-muted);">Locked (>1 wk)</span>`}
           </td>
         </tr>
       `;
@@ -2275,6 +2264,11 @@
   function openEditExpenseModal(id) {
     const ex = expenseEntries.find(e => e.id === id);
     if (!ex) return;
+
+    if (!canModifyItem(ex.id)) {
+      alert("This expense record is older than 1 week and cannot be modified.");
+      return;
+    }
 
     document.getElementById('editExpenseId').value = ex.id;
     document.getElementById('editExpenseCategory').value = ex.category;
@@ -2309,6 +2303,14 @@
   }
 
   function deleteExpenseEntry(id) {
+    const ex = expenseEntries.find(e => e.id === id);
+    if (!ex) return;
+
+    if (!canModifyItem(ex.id)) {
+      alert("This expense is older than 1 week and cannot be deleted by Staff.");
+      return;
+    }
+
     if (confirm("Are you sure you want to delete this expense?")) {
       expenseEntries = expenseEntries.filter(e => e.id !== id);
       broadcastDataChange();
@@ -2322,6 +2324,7 @@
 
     internalTransfers.forEach(tr => {
       const dirText = tr.direction === 'CashToBank' ? 'Cash Drawer ➔ Bank / UPI' : 'Bank / UPI ➔ Cash Drawer';
+      const canModify = canModifyItem(tr.id);
       table.innerHTML += `
         <tr>
           <td>${tr.timestamp}</td>
@@ -2329,7 +2332,9 @@
           <td style="color: var(--primary); font-weight: 800;">₹${tr.amount.toFixed(2)}</td>
           <td>${tr.staff}</td>
           <td>
-            <button onclick="deleteTransferEntry(${tr.id})" style="background: var(--accent-rose); color: white; padding: 4px 8px; font-size: 0.75rem;">Delete</button>
+            ${canModify ? `
+              <button onclick="deleteTransferEntry(${tr.id})" style="background: var(--accent-rose); color: white; padding: 4px 8px; font-size: 0.75rem;">Delete</button>
+            ` : `<span style="font-size:0.7rem; color:var(--text-muted);">Locked (>1 wk)</span>`}
           </td>
         </tr>
       `;
@@ -2416,100 +2421,71 @@
       document.getElementById('adminDeptFeeGroup').style.display = 'none';
     }
 
-    document.getElementById('saveServiceBtn').innerText = 'Update Service Item';
+    document.getElementById('saveServiceBtn').innerText = 'Update Catalog Service';
   }
 
   function deleteMasterService(id) {
-    if (confirm("Are you sure you want to remove this service from catalog?")) {
+    if (confirm("Delete service from master catalog?")) {
       masterServices = masterServices.filter(s => s.id !== id);
       broadcastDataChange();
     }
   }
 
-  function renderStaffPasswordTable() {
-    const table = document.getElementById('staffPasswordTable');
-    if (!table) return;
-    table.innerHTML = '';
-
-    userAccounts.filter(u => u.role === 'Staff').forEach(s => {
-      table.innerHTML += `
-        <tr>
-          <td><b>${s.name}</b></td>
-          <td><span class="badge badge-upi">${s.role}</span></td>
-          <td>
-            <button onclick="resetStaffPassword('${s.id}')" style="background: var(--atmos-navy); color: white; padding: 4px 8px; font-size: 0.75rem;">Reset Password</button>
-          </td>
-        </tr>
-      `;
-    });
-  }
-
-  function resetStaffPassword(id) {
-    const newPwd = prompt("Enter new password for staff:");
-    if (newPwd) {
-      let staff = userAccounts.find(u => u.id === id);
-      if (staff) {
-        staff.password = newPwd;
-        broadcastDataChange();
-        alert(`Password for ${staff.name} updated successfully!`);
-      }
-    }
-  }
-
+  /* RECEIVABLES & PAST SERVICES FOR STAFF */
   function renderStaffControlsArea() {
-    const todayStr = new Date().toISOString().split('T')[0];
-    const userEdits = staffBalanceEdits[currentUser] || {};
-    const countToday = userEdits[todayStr] || 0;
-    const remaining = Math.max(0, 2 - countToday);
-
+    const todayStr = new Date().toLocaleDateString('en-IN');
+    if (!staffBalanceEdits[todayStr]) {
+      staffBalanceEdits[todayStr] = 0;
+    }
+    const editsDone = staffBalanceEdits[todayStr];
+    const remaining = Math.max(0, 2 - editsDone);
     document.getElementById('balanceEditRemainingCount').innerText = remaining;
 
-    // Receivables Table
+    // Receivables Table Body - SHOW DEPT FEE AND SERVICE CHARGE SEPARATELY UNDER ONE TITLE
     const recTable = document.getElementById('staffReceivablesTableBody');
     if (recTable) {
       recTable.innerHTML = '';
-      const receivables = serviceEntries.filter(s => s.payMode === 'Receivables/Credit' && !s.settled);
+      const unpaidList = serviceEntries.filter(s => s.payMode === 'Receivables/Credit' && !s.settled);
 
-      if (receivables.length === 0) {
-        recTable.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--text-muted);">No pending receivables.</td></tr>';
+      if (unpaidList.length === 0) {
+        recTable.innerHTML = `<tr><td colspan="7" style="text-align:center; color: var(--text-muted);">No pending credit receivables.</td></tr>`;
       } else {
-        receivables.forEach(r => {
+        unpaidList.forEach(s => {
           recTable.innerHTML += `
             <tr>
-              <td><input type="radio" name="selectedReceivable" value="${r.id}"></td>
-              <td>${r.date}</td>
-              <td><b>${r.serviceName}</b></td>
-              <td>₹${(r.deptFee || 0).toFixed(2)}</td>
-              <td>₹${(r.serviceCharge || 0).toFixed(2)}</td>
-              <td style="color:var(--accent-purple); font-weight:800;">₹${r.finalPay.toFixed(2)}</td>
-              <td>${r.staff}</td>
+              <td><input type="radio" name="selectedReceivableRadio" value="${s.id}"></td>
+              <td>${s.date}</td>
+              <td><b>${s.serviceName}</b></td>
+              <td>Credit Customer</td>
+              <td><span style="font-size:0.75rem;">Dept: ₹${(s.deptFee||0).toFixed(2)} | Service: ₹${(s.serviceCharge||0).toFixed(2)}</span></td>
+              <td><b style="color: var(--accent-purple);">₹${s.finalPay.toFixed(2)}</b></td>
+              <td>${s.staff}</td>
             </tr>
           `;
         });
       }
     }
 
-    // Past Services Table
+    // Past Services Table Body for Staff (with Edit & Delete available within 1 week)
     const pastTable = document.getElementById('staffPastServicesTableBody');
     if (pastTable) {
       pastTable.innerHTML = '';
-      const displayEntries = showAllStaffServices ? serviceEntries : serviceEntries.slice(0, 5);
+      const displayServices = showAllStaffServices ? serviceEntries : serviceEntries.slice(0, 5);
 
-      displayEntries.forEach(s => {
-        const editable = canModifyRecord(s.date);
+      displayServices.forEach(s => {
+        const canModify = canModifyItem(s.id);
         pastTable.innerHTML += `
           <tr>
             <td>${s.timestamp}</td>
             <td><b>${s.serviceName}</b></td>
-            <td>₹${(s.deptFee || 0).toFixed(2)}</td>
-            <td>₹${(s.serviceCharge || 0).toFixed(2)}</td>
+            <td><span style="font-size:0.75rem;">Dept: ₹${(s.deptFee||0).toFixed(2)} | Service: ₹${(s.serviceCharge||0).toFixed(2)}</span></td>
             <td><b>₹${s.finalPay.toFixed(2)}</b></td>
-            <td><span class="badge ${s.payMode === 'Cash Drawer' ? 'badge-cash' : 'badge-upi'}">${s.payMode}</span></td>
+            <td><span class="badge ${s.payMode === 'Cash Drawer' ? 'badge-cash' : (s.payMode === 'Bank/UPI' ? 'badge-upi' : 'badge-credit')}">${s.payMode}</span></td>
             <td>
-              ${editable ? `
+              ${canModify ? `
                 <button onclick="openEditServiceModal(${s.id})" style="background: var(--primary); color: white; padding: 4px 8px; font-size: 0.75rem; margin-right: 4px;">Edit</button>
                 <button onclick="deleteServiceEntry(${s.id})" style="background: var(--accent-rose); color: white; padding: 4px 8px; font-size: 0.75rem;">Delete</button>
-              ` : '<span style="font-size:0.7rem; color:var(--text-muted);">Locked</span>'}
+              ` : `<span style="font-size:0.75rem; color: var(--text-muted);">Locked (>1 wk)</span>`}
             </td>
           </tr>
         `;
@@ -2517,81 +2493,76 @@
     }
   }
 
+  function toggleMoreStaffServices() {
+    showAllStaffServices = !showAllStaffServices;
+    renderStaffControlsArea();
+  }
+
   function handleStaffBalanceModification(e) {
     e.preventDefault();
-    const todayStr = new Date().toISOString().split('T')[0];
+    const todayStr = new Date().toLocaleDateString('en-IN');
+    if (!staffBalanceEdits[todayStr]) staffBalanceEdits[todayStr] = 0;
 
-    if (!staffBalanceEdits[currentUser]) {
-      staffBalanceEdits[currentUser] = {};
-    }
-    const countToday = staffBalanceEdits[currentUser][todayStr] || 0;
-
-    if (countToday >= 2 && currentRole !== 'Admin') {
-      alert("Daily limit reached! Staff members can only modify operating balances 2 times per day.");
+    if (currentRole !== 'Admin' && staffBalanceEdits[todayStr] >= 2) {
+      alert("Staff daily balance modification limit reached (2 times per day).");
       return;
     }
 
     const target = document.getElementById('modBalanceTarget').value;
     const newAmt = parseFloat(document.getElementById('modBalanceAmount').value) || 0;
 
-    const currentBals = calculateCurrentBalances();
-    let currentTargetBal = 0;
+    const { cashBal, bankBal, creditBal } = calculateCurrentBalances();
 
-    if (target === 'Cash') currentTargetBal = currentBals.cashBal;
-    else if (target === 'Bank') currentTargetBal = currentBals.bankBal;
-    else if (target === 'Receivables') currentTargetBal = currentBals.creditBal;
-
-    const diff = newAmt - currentTargetBal;
-
-    openingBalances[target.toLowerCase()] += diff;
-
-    staffBalanceEdits[currentUser][todayStr] = countToday + 1;
-    broadcastDataChange();
-
-    document.getElementById('modBalanceAmount').value = '';
-    alert(`Operating ${target} balance modified successfully to ₹${newAmt.toFixed(2)}.`);
-  }
-
-  function toggleMoreStaffServices() {
-    showAllStaffServices = !showAllStaffServices;
-    const btn = document.querySelector('#staffMoreServicesBtnContainer button');
-    if (btn) {
-      btn.innerText = showAllStaffServices ? "Show Less Services" : "View More Services";
+    if (target === 'Cash') {
+      openingBalances.cash += (newAmt - cashBal);
+    } else if (target === 'Bank') {
+      openingBalances.bank += (newAmt - bankBal);
+    } else if (target === 'Receivables') {
+      openingBalances.credit += (newAmt - creditBal);
     }
-    renderStaffControlsArea();
+
+    if (currentRole !== 'Admin') {
+      staffBalanceEdits[todayStr] += 1;
+    }
+
+    broadcastDataChange();
+    document.getElementById('modBalanceAmount').value = '';
+    alert("Operating balance updated successfully!");
   }
 
   function settleSelectedReceivable() {
-    const selected = document.querySelector('input[name="selectedReceivable"]:checked');
+    const selected = document.querySelector('input[name="selectedReceivableRadio"]:checked');
     if (!selected) {
       alert("Please select a receivable to settle.");
       return;
     }
 
-    const recId = parseInt(selected.value);
+    const id = parseInt(selected.value);
     const dest = document.getElementById('receivableSettleDestination').value;
-    let rec = serviceEntries.find(s => s.id === recId);
 
-    if (rec) {
-      rec.settled = true;
-      rec.payMode = dest;
+    let entry = serviceEntries.find(s => s.id === id);
+    if (entry) {
+      entry.settled = true;
+      entry.payMode = dest;
       broadcastDataChange();
-      alert("Receivable settled successfully into " + dest + "!");
+      alert(`Receivable of ₹${entry.finalPay.toFixed(2)} settled into ${dest}!`);
     }
   }
 
+  /* CSC INVOICE GENERATOR FUNCTIONS (WITH DEPT FEE, SERVICE CHARGE & TOTAL SEPARATE + EDIT/DELETE CONTROLS) */
   function addInvoiceRow() {
     const desc = document.getElementById('invItemDesc').value.trim();
-    const df = parseFloat(document.getElementById('invItemDeptFee').value) || 0;
-    const sc = parseFloat(document.getElementById('invItemServiceCharge').value) || 0;
+    const deptFee = parseFloat(document.getElementById('invItemDeptFee').value) || 0;
+    const serviceCharge = parseFloat(document.getElementById('invItemServiceCharge').value) || 0;
+    const total = deptFee + serviceCharge;
 
     if (!desc) {
       alert("Please enter item description.");
       return;
     }
 
-    invoiceItems.push({ desc, deptFee: df, serviceCharge: sc, total: df + sc });
-    renderInvoiceRows();
+    invoiceItems.push({ desc, deptFee, serviceCharge, total });
+    renderInvoiceTable();
 
     document.getElementById('invItemDesc').value = '';
     document.getElementById('invItemDeptFee').value = '0';
@@ -2600,88 +2571,80 @@
 
   function removeInvoiceRow(idx) {
     invoiceItems.splice(idx, 1);
-    renderInvoiceRows();
+    renderInvoiceTable();
   }
 
-  function renderInvoiceRows() {
-    const tbody = document.getElementById('invoiceItemsTableBody');
-    tbody.innerHTML = '';
-
-    let totalDeptFee = 0;
-    let totalServiceCharge = 0;
+  function renderInvoiceTable() {
+    const table = document.getElementById('invoiceItemsTableBody');
+    if (!table) return;
+    table.innerHTML = '';
     let grandTotal = 0;
 
     invoiceItems.forEach((item, idx) => {
-      totalDeptFee += item.deptFee;
-      totalServiceCharge += item.serviceCharge;
       grandTotal += item.total;
-
-      tbody.innerHTML += `
+      table.innerHTML += `
         <tr>
           <td>${item.desc}</td>
           <td style="text-align: right;">₹${item.deptFee.toFixed(2)}</td>
           <td style="text-align: right;">₹${item.serviceCharge.toFixed(2)}</td>
           <td style="text-align: right; font-weight: 800;">₹${item.total.toFixed(2)}</td>
-          <td class="no-print" style="text-align: center;">
-            <button onclick="removeInvoiceRow(${idx})" style="background:transparent; color:var(--accent-rose); font-size:0.9rem;"><i class="fa-solid fa-trash"></i></button>
-          </td>
+          <td class="no-print"><button onclick="removeInvoiceRow(${idx})" style="background: var(--accent-rose); color: white; padding: 2px 6px; font-size: 0.75rem;">X</button></td>
         </tr>
       `;
     });
 
-    document.getElementById('invTotalDeptFeeVal').innerText = totalDeptFee.toFixed(2);
-    document.getElementById('invTotalServiceChargeVal').innerText = totalServiceCharge.toFixed(2);
     document.getElementById('invTotalVal').innerText = grandTotal.toFixed(2);
   }
 
   function updateInvoiceDateDisplay() {
-    const dateVal = document.getElementById('invDateInput').value;
-    if (dateVal) {
-      document.getElementById('invDateDisplay').innerText = new Date(dateVal).toLocaleDateString('en-IN');
+    const val = document.getElementById('invDateInput').value;
+    if (val) {
+      document.getElementById('invDateDisplay').innerText = new Date(val).toLocaleDateString('en-IN');
     }
+  }
+
+  function resetNewInvoice() {
+    activeSelectedInvoiceId = null;
+    invoiceItems = [];
+    currentInvoiceNumber += 1;
+    document.getElementById('invNumDisplay').innerText = `CSC-${currentInvoiceNumber}`;
+    document.getElementById('invCustomerName').value = '';
+    document.getElementById('invCustomerPhone').value = '';
+    document.getElementById('savedInvoiceSelect').value = '';
+    renderInvoiceTable();
+
+    // Toggle Buttons
+    document.getElementById('saveInvoiceBtn').style.display = 'inline-block';
+    document.getElementById('editInvoiceBtn').style.display = 'none';
+    document.getElementById('deleteInvoiceBtn').style.display = 'none';
   }
 
   function saveInvoiceToHistory() {
     if (invoiceItems.length === 0) {
-      alert("Invoice is empty!");
+      alert("Cannot save empty invoice.");
       return;
     }
 
+    const invDate = document.getElementById('invDateInput').value;
+    const invNumber = document.getElementById('invNumDisplay').innerText;
     const custName = document.getElementById('invCustomerName').value.trim();
     const custPhone = document.getElementById('invCustomerPhone').value.trim();
-    const invDate = document.getElementById('invDateInput').value;
-    const grandTot = parseFloat(document.getElementById('invTotalVal').innerText) || 0;
+    const grandTotal = parseFloat(document.getElementById('invTotalVal').innerText) || 0;
 
-    if (currentLoadedInvoiceId) {
-      let inv = savedInvoices.find(i => i.id === currentLoadedInvoiceId);
-      if (inv) {
-        inv.customerName = custName;
-        inv.customerPhone = custPhone;
-        inv.date = invDate;
-        inv.items = invoiceItems;
-        inv.total = grandTot;
-        broadcastDataChange();
-        alert("Invoice updated successfully!");
-        return;
-      }
-    }
-
-    const invRecord = {
+    const invoiceObj = {
       id: Date.now(),
-      invoiceNum: currentInvoiceNumber,
+      invNumber,
       date: invDate,
       customerName: custName,
       customerPhone: custPhone,
-      items: invoiceItems,
-      total: grandTot
+      items: [...invoiceItems],
+      totalAmount: grandTotal,
+      staff: currentUser || "Staff"
     };
 
-    savedInvoices.unshift(invRecord);
-    currentInvoiceNumber += 1;
+    savedInvoices.unshift(invoiceObj);
     broadcastDataChange();
-
-    alert("Invoice saved to history!");
-    resetNewInvoice();
+    alert("Invoice saved successfully!");
   }
 
   function populateSavedInvoicesDropdown() {
@@ -2690,10 +2653,7 @@
     select.innerHTML = '<option value="">-- New Invoice --</option>';
 
     savedInvoices.forEach(inv => {
-      let opt = document.createElement('option');
-      opt.value = inv.id;
-      opt.textContent = `CSC-${inv.invoiceNum} - ${inv.customerName || 'Customer'} (₹${inv.total.toFixed(2)})`;
-      select.appendChild(opt);
+      select.innerHTML += `<option value="${inv.id}">${inv.invNumber} - ${inv.customerName || 'Guest'} (${inv.date})</option>`;
     });
   }
 
@@ -2706,46 +2666,64 @@
     const inv = savedInvoices.find(i => i.id == id);
     if (!inv) return;
 
-    if (!canModifyRecord(inv.date)) {
-      alert("This invoice was created more than 1 week ago. Only Admin can edit or delete it.");
-    }
-
-    currentLoadedInvoiceId = inv.id;
-    document.getElementById('invNumDisplay').innerText = `CSC-${inv.invoiceNum}`;
+    activeSelectedInvoiceId = inv.id;
+    document.getElementById('invNumDisplay').innerText = inv.invNumber;
     document.getElementById('invDateInput').value = inv.date;
     document.getElementById('invDateDisplay').innerText = new Date(inv.date).toLocaleDateString('en-IN');
     document.getElementById('invCustomerName').value = inv.customerName || '';
     document.getElementById('invCustomerPhone').value = inv.customerPhone || '';
 
-    invoiceItems = JSON.parse(JSON.stringify(inv.items));
-    renderInvoiceRows();
+    invoiceItems = [...inv.items];
+    renderInvoiceTable();
 
-    document.getElementById('deleteSavedInvoiceBtn').style.display = canModifyRecord(inv.date) ? 'inline-block' : 'none';
+    // Check permissions (1 week rule for staff, always open for admin)
+    const canModify = canModifyItem(inv.id);
+
+    if (canModify) {
+      document.getElementById('saveInvoiceBtn').style.display = 'none';
+      document.getElementById('editInvoiceBtn').style.display = 'inline-block';
+      document.getElementById('deleteInvoiceBtn').style.display = 'inline-block';
+    } else {
+      document.getElementById('saveInvoiceBtn').style.display = 'none';
+      document.getElementById('editInvoiceBtn').style.display = 'none';
+      document.getElementById('deleteInvoiceBtn').style.display = 'none';
+    }
   }
 
-  function resetNewInvoice() {
-    currentLoadedInvoiceId = null;
-    invoiceItems = [];
-    document.getElementById('invNumDisplay').innerText = `CSC-${currentInvoiceNumber}`;
-    document.getElementById('invCustomerName').value = '';
-    document.getElementById('invCustomerPhone').value = '';
-    document.getElementById('deleteSavedInvoiceBtn').style.display = 'none';
-    document.getElementById('savedInvoiceSelect').value = '';
-    renderInvoiceRows();
-  }
+  function editCurrentSavedInvoice() {
+    if (!activeSelectedInvoiceId) return;
 
-  function deleteCurrentSavedInvoice() {
-    if (!currentLoadedInvoiceId) return;
-    const inv = savedInvoices.find(i => i.id === currentLoadedInvoiceId);
+    let inv = savedInvoices.find(i => i.id === activeSelectedInvoiceId);
     if (!inv) return;
 
-    if (!canModifyRecord(inv.date)) {
-      alert("Permission denied. Deletion time limit (1 week) expired for staff.");
+    if (!canModifyItem(inv.id)) {
+      alert("This invoice is older than 1 week and cannot be modified by Staff.");
       return;
     }
 
-    if (confirm("Are you sure you want to delete this saved invoice?")) {
-      savedInvoices = savedInvoices.filter(i => i.id !== currentLoadedInvoiceId);
+    inv.date = document.getElementById('invDateInput').value;
+    inv.customerName = document.getElementById('invCustomerName').value.trim();
+    inv.customerPhone = document.getElementById('invCustomerPhone').value.trim();
+    inv.items = [...invoiceItems];
+    inv.totalAmount = parseFloat(document.getElementById('invTotalVal').innerText) || 0;
+
+    broadcastDataChange();
+    alert("Saved invoice updated successfully!");
+  }
+
+  function deleteCurrentSavedInvoice() {
+    if (!activeSelectedInvoiceId) return;
+
+    let inv = savedInvoices.find(i => i.id === activeSelectedInvoiceId);
+    if (!inv) return;
+
+    if (!canModifyItem(inv.id)) {
+      alert("This invoice is older than 1 week and cannot be deleted by Staff.");
+      return;
+    }
+
+    if (confirm("Are you sure you want to delete this invoice?")) {
+      savedInvoices = savedInvoices.filter(i => i.id !== activeSelectedInvoiceId);
       broadcastDataChange();
       resetNewInvoice();
       alert("Invoice deleted successfully!");
@@ -2756,150 +2734,190 @@
     window.print();
   }
 
-  function toggleReportPickerView() {
-    const filterType = document.getElementById('reportTypeSelector').value;
-    const container = document.getElementById('reportMonthPickerContainer');
-    if (filterType === 'daily') {
-      container.style.display = 'none';
-    } else {
-      container.style.display = 'flex';
-    }
-    generateFinancialReport();
-  }
-
+  /* FINANCIAL REPORTS (DAILY THAT DAY ONLY, MONTHLY WITH EACH DAY OPENING/CLOSING BALANCES & PAYMENT MODE) */
   function generateFinancialReport() {
-    const filterType = document.getElementById('reportTypeSelector') ? document.getElementById('reportTypeSelector').value : 'monthly';
-    const monthVal = document.getElementById('reportMonthPicker').value;
-    const todayISO = new Date().toISOString().split('T')[0];
+    const selectedYrMo = document.getElementById('reportMonthPicker').value;
+    if (!selectedYrMo) return;
 
-    let filteredServices = [];
-    let filteredExpenses = [];
+    const [yr, mo] = selectedYrMo.split('-');
 
-    if (filterType === 'daily') {
-      filteredServices = serviceEntries.filter(s => s.date === todayISO);
-      filteredExpenses = expenseEntries.filter(e => e.date === todayISO);
-    } else {
-      filteredServices = serviceEntries.filter(s => s.date.startsWith(monthVal));
-      filteredExpenses = expenseEntries.filter(e => e.date.startsWith(monthVal));
-    }
+    // Monthly Filter
+    const monthlyServices = serviceEntries.filter(s => s.date && s.date.startsWith(selectedYrMo));
+    const monthlyExpenses = expenseEntries.filter(e => e.date && e.date.startsWith(selectedYrMo));
 
-    const totalServiceIncome = filteredServices.reduce((acc, s) => acc + ((s.serviceCharge || 0) - (s.discount || 0)), 0);
-    const totalExpenses = filteredExpenses.reduce((acc, e) => acc + e.amount, 0);
-    const totalDeptFee = filteredServices.reduce((acc, s) => acc + (s.deptFee || 0), 0);
-    const netBal = totalServiceIncome - totalExpenses;
+    const totalServiceInc = monthlyServices.reduce((acc, s) => acc + ((s.serviceCharge || 0) - (s.discount || 0)), 0);
+    const totalExpenses = monthlyExpenses.reduce((acc, e) => acc + e.amount, 0);
+    const totalDeptFees = monthlyServices.reduce((acc, s) => acc + (s.deptFee || 0), 0);
+    const netMonthlyBal = totalServiceInc - totalExpenses;
 
-    document.getElementById('rptRevenue').innerText = `₹${totalServiceIncome.toFixed(2)}`;
+    document.getElementById('rptRevenue').innerText = `₹${totalServiceInc.toFixed(2)}`;
     document.getElementById('rptExpenses').innerText = `₹${totalExpenses.toFixed(2)}`;
-    document.getElementById('rptDeptFee').innerText = `₹${totalDeptFee.toFixed(2)}`;
-    document.getElementById('rptNetBalance').innerText = `₹${netBal.toFixed(2)}`;
+    document.getElementById('rptDeptFee').innerText = `₹${totalDeptFees.toFixed(2)}`;
+    
+    const rptNetEl = document.getElementById('rptNetBalance');
+    rptNetEl.innerText = `₹${netMonthlyBal.toFixed(2)}`;
+    rptNetEl.className = netMonthlyBal >= 0 ? 'metric-value net-positive' : 'metric-value net-negative';
 
-    const tbody = document.getElementById('reportItemizedTable');
-    tbody.innerHTML = '';
+    // 1) Render Itemized Monthly Table (with Payment Mode)
+    const itemTable = document.getElementById('reportItemizedTable');
+    if (itemTable) {
+      itemTable.innerHTML = '';
 
-    let combinedLedger = [
-      ...filteredServices.map(s => ({ ...s, ledgerType: 'Service Collection' })),
-      ...filteredExpenses.map(e => ({ ...e, ledgerType: 'Shop Overhead Expense' }))
-    ];
-
-    combinedLedger.sort((a, b) => b.timestamp.localeCompare(a.timestamp));
-
-    combinedLedger.forEach(item => {
-      const isService = item.ledgerType === 'Service Collection';
-      tbody.innerHTML += `
-        <tr>
-          <td><span class="badge ${isService ? 'badge-cash' : 'badge-credit'}">${item.ledgerType}</span></td>
-          <td>${item.timestamp}</td>
-          <td><span class="badge badge-upi">${item.payMode}</span></td>
-          <td><b>${isService ? item.serviceName : item.description}</b></td>
-          <td style="color:var(--accent-green); font-weight:800;">${isService ? '₹' + ((item.serviceCharge || 0) - (item.discount || 0)).toFixed(2) : '-'}</td>
-          <td style="color:var(--accent-amber); font-weight:800;">${isService ? '₹' + (item.deptFee || 0).toFixed(2) : '-'}</td>
-          <td style="color:var(--accent-rose); font-weight:800;">${!isService ? '₹' + item.amount.toFixed(2) : '-'}</td>
-          <td>${item.staff}</td>
-        </tr>
-      `;
-    });
-  }
-
-  function exportReportPDF(type) {
-    const todayISO = new Date().toISOString().split('T')[0];
-    const monthVal = document.getElementById('reportMonthPicker').value;
-
-    let titleText = "";
-    let dateText = "";
-    let filteredServices = [];
-    let filteredExpenses = [];
-
-    const openingClosingBox = document.getElementById('pdfOpeningClosingBalancesBox');
-    const openingClosingTbody = document.getElementById('pdfOpeningClosingTableBody');
-
-    if (type === 'daily') {
-      titleText = "DAILY FINANCIAL STATEMENT";
-      dateText = `Date: ${new Date().toLocaleDateString('en-IN')}`;
-      filteredServices = serviceEntries.filter(s => s.date === todayISO);
-      filteredExpenses = expenseEntries.filter(e => e.date === todayISO);
-      openingClosingBox.style.display = 'none';
-    } else {
-      titleText = "MONTHLY FINANCIAL STATEMENT";
-      dateText = `Month: ${monthVal}`;
-      filteredServices = serviceEntries.filter(s => s.date.startsWith(monthVal));
-      filteredExpenses = expenseEntries.filter(e => e.date.startsWith(monthVal));
-      
-      openingClosingBox.style.display = 'block';
-      openingClosingTbody.innerHTML = '';
-
-      // Extract unique dates in this month
-      let datesInMonth = [...new Set([...filteredServices.map(s => s.date), ...filteredExpenses.map(e => e.date)])].sort();
-
-      datesInMonth.forEach(d => {
-        // Calculate Opening (end of previous day) and Closing (end of current day)
-        const prevDate = new Date(new Date(d) - 86400000).toISOString().split('T')[0];
-        const openBals = calculateBalancesForSpecificDate(prevDate);
-        const closeBals = calculateBalancesForSpecificDate(d);
-
-        openingClosingTbody.innerHTML += `
+      monthlyServices.forEach(s => {
+        itemTable.innerHTML += `
           <tr>
-            <td style="padding: 4px; border-bottom: 1px solid #e2e8f0;">${d}</td>
-            <td style="padding: 4px; border-bottom: 1px solid #e2e8f0; text-align: right;">₹${openBals.cashBal.toFixed(2)}</td>
-            <td style="padding: 4px; border-bottom: 1px solid #e2e8f0; text-align: right;">₹${openBals.bankBal.toFixed(2)}</td>
-            <td style="padding: 4px; border-bottom: 1px solid #e2e8f0; text-align: right;">₹${closeBals.cashBal.toFixed(2)}</td>
-            <td style="padding: 4px; border-bottom: 1px solid #e2e8f0; text-align: right;">₹${closeBals.bankBal.toFixed(2)}</td>
+            <td><span class="badge badge-online">Service Income</span></td>
+            <td>${s.timestamp}</td>
+            <td><b>${s.serviceName}</b></td>
+            <td><span class="badge ${s.payMode === 'Cash Drawer' ? 'badge-cash' : (s.payMode === 'Bank/UPI' ? 'badge-upi' : 'badge-credit')}">${s.payMode}</span></td>
+            <td style="color: var(--accent-green); font-weight:800;">₹${((s.serviceCharge || 0) - (s.discount || 0)).toFixed(2)}</td>
+            <td>₹${(s.deptFee || 0).toFixed(2)}</td>
+            <td>-</td>
+            <td>${s.staff}</td>
+          </tr>
+        `;
+      });
+
+      monthlyExpenses.forEach(e => {
+        itemTable.innerHTML += `
+          <tr>
+            <td><span class="badge badge-credit">Expense Outflow</span></td>
+            <td>${e.timestamp}</td>
+            <td><b>${e.category}: ${e.description}</b></td>
+            <td><span class="badge ${e.payMode === 'Cash Drawer' ? 'badge-cash' : 'badge-upi'}">${e.payMode}</span></td>
+            <td>-</td>
+            <td>-</td>
+            <td style="color: var(--accent-rose); font-weight:800;">₹${e.amount.toFixed(2)}</td>
+            <td>${e.staff}</td>
           </tr>
         `;
       });
     }
 
-    const netIncome = filteredServices.reduce((acc, s) => acc + ((s.serviceCharge || 0) - (s.discount || 0)), 0);
-    const shopExpenses = filteredExpenses.reduce((acc, e) => acc + e.amount, 0);
-    const deptFees = filteredServices.reduce((acc, s) => acc + (s.deptFee || 0), 0);
-    const netBal = netIncome - shopExpenses;
+    // 2) Render Each Day Opening & Closing Balances (Drawer & Bank/UPI)
+    const dailyBalTable = document.getElementById('reportDailyBalancesTable');
+    if (dailyBalTable) {
+      dailyBalTable.innerHTML = '';
+      const daysInMonth = new Date(parseInt(yr), parseInt(mo), 0).getDate();
 
-    document.getElementById('pdfReportTitle').innerText = titleText;
-    document.getElementById('pdfReportDate').innerText = dateText;
+      let runDrawer = openingBalances.cash;
+      let runBank = openingBalances.bank;
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dayStr = `${selectedYrMo}-${String(day).padStart(2, '0')}`;
+        const dayServices = serviceEntries.filter(s => s.date === dayStr);
+        const dayExpenses = expenseEntries.filter(e => e.date === dayStr);
+        const dayTransfers = internalTransfers.filter(t => t.date === dayStr);
+
+        const openDrawerDay = runDrawer;
+        const openBankDay = runBank;
+
+        // Apply Day's Transactions
+        dayServices.forEach(s => {
+          const deptFee = s.deptFee || 0;
+          const finalPay = s.finalPay || (deptFee + (s.serviceCharge || 0) - (s.discount || 0));
+
+          if (deptFee > 0) runBank -= deptFee;
+
+          if (s.payMode === 'Cash Drawer') runDrawer += finalPay;
+          else if (s.payMode === 'Bank/UPI') runBank += finalPay;
+        });
+
+        dayExpenses.forEach(ex => {
+          if (ex.payMode === 'Cash Drawer') runDrawer -= ex.amount;
+          else if (ex.payMode === 'Bank/UPI') runBank -= ex.amount;
+        });
+
+        dayTransfers.forEach(tr => {
+          if (tr.direction === 'CashToBank') {
+            runDrawer -= tr.amount;
+            runBank += tr.amount;
+          } else if (tr.direction === 'BankToCash') {
+            runBank -= tr.amount;
+            runDrawer += tr.amount;
+          }
+        });
+
+        const closeDrawerDay = runDrawer;
+        const closeBankDay = runBank;
+
+        // Render row if there were transactions or to show day balance
+        if (dayServices.length > 0 || dayExpenses.length > 0 || dayTransfers.length > 0) {
+          dailyBalTable.innerHTML += `
+            <tr>
+              <td><b>${dayStr}</b></td>
+              <td>₹${openDrawerDay.toFixed(2)}</td>
+              <td>₹${openBankDay.toFixed(2)}</td>
+              <td><b style="color: var(--accent-green);">₹${closeDrawerDay.toFixed(2)}</b></td>
+              <td><b style="color: var(--primary);">₹${closeBankDay.toFixed(2)}</b></td>
+            </tr>
+          `;
+        }
+      }
+    }
+  }
+
+  /* EXPORT PDF FOR FINANCIAL REPORT (DAILY IS THAT DAY ONLY) */
+  function exportReportPDF(type) {
+    const selectedYrMo = document.getElementById('reportMonthPicker').value;
+    const selectedDate = document.getElementById('overviewDateSelector').value;
+
+    let targetServices = [];
+    let targetExpenses = [];
+    let reportTitleStr = "";
+
+    if (type === 'daily') {
+      targetServices = serviceEntries.filter(s => s.date === selectedDate);
+      targetExpenses = expenseEntries.filter(e => e.date === selectedDate);
+      reportTitleStr = `Daily Report - ${selectedDate}`;
+    } else {
+      targetServices = serviceEntries.filter(s => s.date && s.date.startsWith(selectedYrMo));
+      targetExpenses = expenseEntries.filter(e => e.date && e.date.startsWith(selectedYrMo));
+      reportTitleStr = `Monthly Report - ${selectedYrMo}`;
+    }
+
+    const netIncome = targetServices.reduce((acc, s) => acc + ((s.serviceCharge || 0) - (s.discount || 0)), 0);
+    const shopExp = targetExpenses.reduce((acc, e) => acc + e.amount, 0);
+    const deptFee = targetServices.reduce((acc, s) => acc + (s.deptFee || 0), 0);
+    const netBal = netIncome - shopExp;
+
+    document.getElementById('pdfReportTitle').innerText = reportTitleStr;
+    document.getElementById('pdfReportDate').innerText = `Generated on: ${new Date().toLocaleDateString('en-IN')}`;
+
     document.getElementById('pdfGrossIncome').innerText = `₹${netIncome.toFixed(2)}`;
-    document.getElementById('pdfTotalExpense').innerText = `₹${shopExpenses.toFixed(2)}`;
-    document.getElementById('pdfDeptFee').innerText = `₹${deptFees.toFixed(2)}`;
+    document.getElementById('pdfTotalExpense').innerText = `₹${shopExp.toFixed(2)}`;
+    document.getElementById('pdfDeptFee').innerText = `₹${deptFee.toFixed(2)}`;
     document.getElementById('pdfNetBalance').innerText = `₹${netBal.toFixed(2)}`;
 
     const tbody = document.getElementById('pdfTableBody');
     tbody.innerHTML = '';
 
-    let combined = [
-      ...filteredServices.map(s => ({ ...s, ledgerType: 'Service Collection' })),
-      ...filteredExpenses.map(e => ({ ...e, ledgerType: 'Shop Expense' }))
-    ].sort((a, b) => b.timestamp.localeCompare(a.timestamp));
-
-    combined.forEach(item => {
-      const isService = item.ledgerType === 'Service Collection';
+    targetServices.forEach(s => {
       tbody.innerHTML += `
-        <tr style="border-bottom: 1px solid #e2e8f0;">
-          <td style="padding: 6px;">${item.ledgerType}</td>
-          <td style="padding: 6px;">${item.timestamp}</td>
-          <td style="padding: 6px;">${item.payMode}</td>
-          <td style="padding: 6px;">${isService ? item.serviceName : item.description}</td>
-          <td style="padding: 6px; text-align: right;">${isService ? '₹' + ((item.serviceCharge || 0) - (item.discount || 0)).toFixed(2) : '-'}</td>
-          <td style="padding: 6px; text-align: right;">${isService ? '₹' + (item.deptFee || 0).toFixed(2) : '-'}</td>
-          <td style="padding: 6px; text-align: right;">${!isService ? '₹' + item.amount.toFixed(2) : '-'}</td>
-          <td style="padding: 6px;">${item.staff}</td>
+        <tr>
+          <td>Service Income</td>
+          <td>${s.timestamp}</td>
+          <td>${s.serviceName}</td>
+          <td>${s.payMode}</td>
+          <td style="text-align: right;">₹${((s.serviceCharge || 0) - (s.discount || 0)).toFixed(2)}</td>
+          <td style="text-align: right;">₹${(s.deptFee || 0).toFixed(2)}</td>
+          <td style="text-align: right;">-</td>
+          <td>${s.staff}</td>
+        </tr>
+      `;
+    });
+
+    targetExpenses.forEach(e => {
+      tbody.innerHTML += `
+        <tr>
+          <td>Shop Expense</td>
+          <td>${e.timestamp}</td>
+          <td>${e.category}: ${e.description}</td>
+          <td>${e.payMode}</td>
+          <td style="text-align: right;">-</td>
+          <td style="text-align: right;">-</td>
+          <td style="text-align: right;">₹${e.amount.toFixed(2)}</td>
+          <td>${e.staff}</td>
         </tr>
       `;
     });
@@ -2908,11 +2926,11 @@
     element.style.display = 'block';
 
     const opt = {
-      margin: 10,
-      filename: `ATMOS_Financial_Report_${type}_${Date.now()}.pdf`,
-      image: { type: 'jpeg', quality: 0.98 },
-      html2canvas: { scale: 2 },
-      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      margin:       0.4,
+      filename:     `ATMOS_${type}_Report.pdf`,
+      image:        { type: 'jpeg', quality: 0.98 },
+      html2canvas:  { scale: 2 },
+      jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
     };
 
     html2pdf().set(opt).from(element).save().then(() => {
@@ -2920,50 +2938,52 @@
     });
   }
 
+  /* EXPORT ATTENDANCE PDF (DAILY & MONTHLY ACTIVE TRACKER EXPORT) */
   function exportAttendancePDF(type) {
-    const todayISO = new Date().toISOString().split('T')[0];
-    const monthVal = document.getElementById('reportMonthPicker').value;
+    const selectedYrMo = document.getElementById('reportMonthPicker').value;
+    const todayStr = new Date().toLocaleDateString('en-IN');
 
-    let titleText = "";
-    let dateText = "";
-    let logsToInclude = [];
+    let targetLogs = [];
+    let titleStr = "";
 
     if (type === 'daily') {
-      titleText = "DAILY ATTENDANCE LOG";
-      dateText = `Date: ${todayISO}`;
-      logsToInclude = attendanceLogs.filter(a => a.date === todayISO);
+      targetLogs = attendanceLogs.filter(a => a.date === todayStr);
+      titleStr = `Daily Attendance Report (${todayStr})`;
     } else {
-      titleText = "MONTHLY ATTENDANCE LOG";
-      dateText = `Month: ${monthVal}`;
-      logsToInclude = attendanceLogs.filter(a => a.date.startsWith(monthVal));
+      targetLogs = attendanceLogs.filter(a => a.month === selectedYrMo || (a.date && a.date.includes(selectedYrMo)));
+      titleStr = `Monthly Attendance Report (${selectedYrMo})`;
     }
 
-    document.getElementById('pdfAttTitle').innerText = titleText;
-    document.getElementById('pdfAttDate').innerText = dateText;
+    document.getElementById('pdfAttTitle').innerText = titleStr;
+    document.getElementById('pdfAttDate').innerText = `Generated on: ${todayStr}`;
 
     const tbody = document.getElementById('pdfAttTableBody');
     tbody.innerHTML = '';
 
-    logsToInclude.sort((a, b) => b.date.localeCompare(a.date)).forEach(log => {
-      tbody.innerHTML += `
-        <tr style="border-bottom: 1px solid #e2e8f0;">
-          <td style="padding: 8px;">${log.date}</td>
-          <td style="padding: 8px;"><b>${log.name}</b></td>
-          <td style="padding: 8px;">${log.firstCheckIn}</td>
-          <td style="padding: 8px;"><b>${log.status}</b></td>
-        </tr>
-      `;
-    });
+    if (targetLogs.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="4" style="padding:8px; text-align:center;">No attendance records found for this period.</td></tr>`;
+    } else {
+      targetLogs.forEach(log => {
+        tbody.innerHTML += `
+          <tr>
+            <td style="padding: 6px;">${log.date}</td>
+            <td style="padding: 6px;"><b>${log.name}</b></td>
+            <td style="padding: 6px;">${log.firstCheckIn}</td>
+            <td style="padding: 6px; font-weight: bold; color: ${log.status === 'On-time' ? '#059669' : '#e11d48'};">${log.status || 'On-time'}</td>
+          </tr>
+        `;
+      });
+    }
 
     const element = document.getElementById('pdfAttendanceTemplate');
     element.style.display = 'block';
 
     const opt = {
-      margin: 10,
-      filename: `ATMOS_Attendance_Report_${type}_${Date.now()}.pdf`,
-      image: { type: 'jpeg', quality: 0.98 },
-      html2canvas: { scale: 2 },
-      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      margin:       0.4,
+      filename:     `ATMOS_Attendance_${type}_Report.pdf`,
+      image:        { type: 'jpeg', quality: 0.98 },
+      html2canvas:  { scale: 2 },
+      jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
     };
 
     html2pdf().set(opt).from(element).save().then(() => {
@@ -2971,32 +2991,29 @@
     });
   }
 
-  function extractPreviousMonthData() {
-    const selectedYrMo = document.getElementById('adminDataExtractMonthPicker').value;
-    const container = document.getElementById('extractedDataResultsContainer');
+  /* ADMIN HISTORICAL DATA EXTRACTION DOMAIN (FROM AUGUST 2026 ONWARDS) */
+  function extractHistoricalMonthData() {
+    const selectedYrMo = document.getElementById('adminExtractMonthPicker').value;
+    if (!selectedYrMo) return;
 
-    if (!selectedYrMo) {
-      alert("Please select a month and year to extract data.");
-      return;
-    }
+    const services = serviceEntries.filter(s => s.date && s.date.startsWith(selectedYrMo));
+    const expenses = expenseEntries.filter(e => e.date && e.date.startsWith(selectedYrMo));
+    const attendance = attendanceLogs.filter(a => a.month === selectedYrMo);
 
-    const extServices = serviceEntries.filter(s => s.date.startsWith(selectedYrMo));
-    const extExpenses = expenseEntries.filter(e => e.date.startsWith(selectedYrMo));
+    const netIncome = services.reduce((acc, s) => acc + ((s.serviceCharge || 0) - (s.discount || 0)), 0);
+    const totalDeptFee = services.reduce((acc, s) => acc + (s.deptFee || 0), 0);
+    const totalExp = expenses.reduce((acc, e) => acc + e.amount, 0);
 
-    const totalInc = extServices.reduce((acc, s) => acc + ((s.serviceCharge || 0) - (s.discount || 0)), 0);
-    const totalExp = extExpenses.reduce((acc, e) => acc + e.amount, 0);
-
-    container.style.display = 'block';
-    container.innerHTML = `
+    const resultDiv = document.getElementById('historicalExtractResultArea');
+    resultDiv.innerHTML = `
       <div style="background: var(--bg); padding: 14px; border-radius: var(--radius-md); border: 1px solid var(--border);">
-        <h4 style="font-size: 0.9rem; font-weight: 800; color: var(--atmos-navy); margin-bottom: 8px;">
-          Extracted Summary for ${selectedYrMo}
-        </h4>
-        <p style="font-size: 0.8rem; color: var(--text-muted);">
-          <b>Total Service Charges Earned:</b> ₹${totalInc.toFixed(2)} | 
-          <b>Total Expenses Logged:</b> ₹${totalExp.toFixed(2)} | 
-          <b>Service Count:</b> ${extServices.length} transactions
-        </p>
+        <h4 style="font-weight: 800; color: var(--atmos-navy); margin-bottom: 8px;">Extracted Summary for ${selectedYrMo}:</h4>
+        <p>• <b>Total Services Rendered:</b> ${services.length} records</p>
+        <p>• <b>Net Service Income:</b> ₹${netIncome.toFixed(2)}</p>
+        <p>• <b>Department Fees Transacted:</b> ₹${totalDeptFee.toFixed(2)}</p>
+        <p>• <b>Shop Expenses Outflow:</b> ₹${totalExp.toFixed(2)}</p>
+        <p>• <b>Staff Attendance Logged:</b> ${attendance.length} session entries</p>
+        <button class="btn-pdf" onclick="exportReportPDF('monthly')" style="margin-top: 10px;"><i class="fa-solid fa-download"></i> Export Archived Statement PDF</button>
       </div>
     `;
   }
@@ -3008,94 +3025,138 @@
 
     openingBalances = { cash, bank, credit };
     broadcastDataChange();
-    alert("Opening balances saved successfully!");
+    alert("Opening balances updated successfully!");
   }
 
   function saveFirebaseSettings() {
     const url = document.getElementById('firebaseDbUrlInput').value.trim();
-    if (url) {
-      firebaseConfig.databaseURL = url;
-      firebaseDbUrl = url;
-      initFirebaseIfConfigured();
-      alert("Firebase cloud URL saved and connected!");
+    if (!url) {
+      alert("Please enter a valid Firebase URL.");
+      return;
     }
+    firebaseDbUrl = url;
+    firebaseConfig.databaseURL = url;
+    initFirebaseIfConfigured();
+    alert("Firebase URL configured and synced!");
   }
 
   function renderStaffBreakdown() {
-    const staff1Rev = serviceEntries.filter(s => s.staff === 'Manu Joseph').reduce((acc, s) => acc + ((s.serviceCharge || 0) - (s.discount || 0)), 0);
-    const staff1Count = serviceEntries.filter(s => s.staff === 'Manu Joseph').length;
+    const manuServices = serviceEntries.filter(s => s.staff === 'Manu Joseph');
+    const jasimServices = serviceEntries.filter(s => s.staff === 'Jasim');
+    const staff3Services = serviceEntries.filter(s => s.staff === 'Staff 3');
 
-    const staff2Rev = serviceEntries.filter(s => s.staff === 'Jasim').reduce((acc, s) => acc + ((s.serviceCharge || 0) - (s.discount || 0)), 0);
-    const staff2Count = serviceEntries.filter(s => s.staff === 'Jasim').length;
+    const revManu = manuServices.reduce((acc, s) => acc + (s.finalPay || 0), 0);
+    const revJasim = jasimServices.reduce((acc, s) => acc + (s.finalPay || 0), 0);
+    const revStaff3 = staff3Services.reduce((acc, s) => acc + (s.finalPay || 0), 0);
 
-    const staff3Rev = serviceEntries.filter(s => s.staff === 'Staff 3').reduce((acc, s) => acc + ((s.serviceCharge || 0) - (s.discount || 0)), 0);
-    const staff3Count = serviceEntries.filter(s => s.staff === 'Staff 3').length;
+    document.getElementById('staffRevManu').innerText = `₹${revManu.toFixed(2)}`;
+    document.getElementById('staffCountManu').innerText = `${manuServices.length} transactions`;
 
-    document.getElementById('staffRevManu').innerText = `₹${staff1Rev.toFixed(2)}`;
-    document.getElementById('staffCountManu').innerText = `${staff1Count} transactions`;
+    document.getElementById('staffRevJasim').innerText = `₹${revJasim.toFixed(2)}`;
+    document.getElementById('staffCountJasim').innerText = `${jasimServices.length} transactions`;
 
-    document.getElementById('staffRevJasim').innerText = `₹${staff2Rev.toFixed(2)}`;
-    document.getElementById('staffCountJasim').innerText = `${staff2Count} transactions`;
-
-    document.getElementById('staffRevStaff3').innerText = `₹${staff3Rev.toFixed(2)}`;
-    document.getElementById('staffCountStaff3').innerText = `${staff3Count} transactions`;
+    document.getElementById('staffRevStaff3').innerText = `₹${revStaff3.toFixed(2)}`;
+    document.getElementById('staffCountStaff3').innerText = `${staff3Services.length} transactions`;
   }
 
-  let growthChartInstance = null;
-  let interactionsChartInstance = null;
-  let staffChartInstance = null;
+  function renderStaffPasswordTable() {
+    const table = document.getElementById('staffPasswordTable');
+    if (!table) return;
+    table.innerHTML = '';
+
+    userAccounts.filter(u => u.role === 'Staff').forEach(s => {
+      table.innerHTML += `
+        <tr>
+          <td><b>${s.name}</b></td>
+          <td>${s.role}</td>
+          <td>
+            <button onclick="resetStaffPassword('${s.id}')" style="background: var(--accent-amber); color: white; padding: 4px 8px; font-size: 0.75rem;">Reset Password</button>
+          </td>
+        </tr>
+      `;
+    });
+  }
+
+  function resetStaffPassword(id) {
+    const newPwd = prompt("Enter new password for staff:");
+    if (newPwd) {
+      let stf = userAccounts.find(u => u.id === id);
+      if (stf) {
+        stf.password = newPwd;
+        broadcastDataChange();
+        alert(`Password for ${stf.name} updated!`);
+      }
+    }
+  }
+
+  /* 3 ANALYTICS CHARTS INITIALIZATION */
+  let growthChartObj = null;
+  let interactionsChartObj = null;
+  let staffChartObj = null;
 
   function initThreeAnalyticsCharts() {
-    if (growthChartInstance) growthChartInstance.destroy();
-    if (interactionsChartInstance) interactionsChartInstance.destroy();
-    if (staffChartInstance) staffChartInstance.destroy();
+    // 1. Monthly Growth
+    const ctx1 = document.getElementById('growthChart')?.getContext('2d');
+    if (ctx1) {
+      if (growthChartObj) growthChartObj.destroy();
+      growthChartObj = new Chart(ctx1, {
+        type: 'line',
+        data: {
+          labels: ['Aug 2026'],
+          datasets: [{
+            label: 'Net Revenue (₹)',
+            data: [serviceEntries.reduce((a, b) => a + (b.finalPay || 0), 0)],
+            borderColor: '#059669',
+            backgroundColor: 'rgba(5, 150, 105, 0.1)',
+            fill: true
+          }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+    }
 
-    const ctx1 = document.getElementById('growthChart').getContext('2d');
-    growthChartInstance = new Chart(ctx1, {
-      type: 'line',
-      data: {
-        labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
-        datasets: [{
-          label: 'Service Revenue (₹)',
-          data: [1200, 1900, 3000, 4500],
-          borderColor: '#059669',
-          backgroundColor: 'rgba(5, 150, 105, 0.1)',
-          fill: true
-        }]
-      },
-      options: { responsive: true, maintainAspectRatio: false }
-    });
+    // 2. Service Interactions
+    const ctx2 = document.getElementById('interactionsChart')?.getContext('2d');
+    if (ctx2) {
+      if (interactionsChartObj) interactionsChartObj.destroy();
+      interactionsChartObj = new Chart(ctx2, {
+        type: 'doughnut',
+        data: {
+          labels: ['Cash Drawer', 'Bank / UPI', 'Receivables / Credit'],
+          datasets: [{
+            data: [
+              serviceEntries.filter(s => s.payMode === 'Cash Drawer').length,
+              serviceEntries.filter(s => s.payMode === 'Bank/UPI').length,
+              serviceEntries.filter(s => s.payMode === 'Receivables/Credit').length
+            ],
+            backgroundColor: ['#059669', '#2563eb', '#7c3aed']
+          }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+    }
 
-    const ctx2 = document.getElementById('interactionsChart').getContext('2d');
-    interactionsChartInstance = new Chart(ctx2, {
-      type: 'doughnut',
-      data: {
-        labels: ['Photocopy', 'Color Print', 'Lamination', 'Bills & Utility'],
-        datasets: [{
-          data: [40, 25, 15, 20],
-          backgroundColor: ['#2563eb', '#059669', '#d97706', '#7c3aed']
-        }]
-      },
-      options: { responsive: true, maintainAspectRatio: false }
-    });
-
-    const ctx3 = document.getElementById('staffChart').getContext('2d');
-    staffChartInstance = new Chart(ctx3, {
-      type: 'bar',
-      data: {
-        labels: ['Manu Joseph', 'Jasim', 'Staff 3'],
-        datasets: [{
-          label: 'Services Logged',
-          data: [
-            serviceEntries.filter(s => s.staff === 'Manu Joseph').length,
-            serviceEntries.filter(s => s.staff === 'Jasim').length,
-            serviceEntries.filter(s => s.staff === 'Staff 3').length
-          ],
-          backgroundColor: ['#2563eb', '#059669', '#d97706']
-        }]
-      },
-      options: { responsive: true, maintainAspectRatio: false }
-    });
+    // 3. Staff Volume
+    const ctx3 = document.getElementById('staffChart')?.getContext('2d');
+    if (ctx3) {
+      if (staffChartObj) staffChartObj.destroy();
+      staffChartObj = new Chart(ctx3, {
+        type: 'bar',
+        data: {
+          labels: ['Manu Joseph', 'Jasim', 'Staff 3'],
+          datasets: [{
+            label: 'Services Logged',
+            data: [
+              serviceEntries.filter(s => s.staff === 'Manu Joseph').length,
+              serviceEntries.filter(s => s.staff === 'Jasim').length,
+              serviceEntries.filter(s => s.staff === 'Staff 3').length
+            ],
+            backgroundColor: '#0B1E2D'
+          }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+    }
   }
 </script>
 </body>
